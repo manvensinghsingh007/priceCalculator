@@ -3,16 +3,18 @@
     height: 2rem;
     left: 8px;
     top: 4px;
-    background: #FFFFFF;
+    background: var(--theme-surface);
     box-shadow: 0px 4px 8px rgba(0, 2, 71, 0.1);
     border-radius: 100px;
     position: relative;
+    transition: background 0.4s ease;
 }
 
 button{
     border: none;
     background: none;
     font-size:x-large;
+    color: var(--theme-text);
 }
 
 .plus{
@@ -43,4 +45,5 @@ button{
 
 .legend{
     font-weight: 600;
+    color: var(--theme-text);
 }

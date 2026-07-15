@@ -2,16 +2,24 @@ import React, { useContext } from 'react';
 import './App.css';
 import SlideButton from './component/SlideButton'
 import {Context} from './ContextFunction';
+import {useTheme} from './ThemeContext';
 
 function App() {
   
-  //definfing our states
-  
-  const {pages,prices,totalCost,cost,toggleAnimation,toggleDesign,toggleIntegration,designCost,animationCost,integrationCost} =useContext(Context);
-
+  const {pages,prices,totalCost,cost,toggleAnimation,toggleDesign,toggleIntegration,designCost,animationCost,integrationCost} = useContext(Context);
+  const {themeColor, setThemeColor} = useTheme();
 
   return (
     <div className='main'>
+      <div className='theme-picker'>
+        <label className='theme-label'>Theme Color</label>
+        <input 
+          type="color" 
+          value={themeColor} 
+          onChange={(e) => setThemeColor(e.target.value)}
+          className='theme-input'
+        />
+      </div>
       <div className='head'>
           <div className='main-heading'>
             <span style={{fontWeight: "700",fontSize: "5rem"}}>{pages.length}</span> pages</div>

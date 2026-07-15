@@ -9,7 +9,15 @@ function SlideButton({price,method,idx,currCost}) {
   const keys = Object.keys(legend);
   const currLegendIndex = keys.indexOf(""+currLegendKey)
   const wid = currLegendKey===0?20:currLegendKey;
-  const color = {20:"rgba(0, 0, 0, 0.2)",40:"#91D4A8",65:"#E9BE74",100:"#F57F6C"}
+
+  // Use CSS variables for progress bar colors; fallback for zero state
+  const barColor = currLegendKey === 0
+    ? 'var(--theme-text-muted)'
+    : currLegendKey === 40
+      ? 'var(--theme-accent)'
+      : currLegendKey === 65
+        ? 'var(--theme-accent-warm)'
+        : 'var(--theme-accent-hot)';
 
   const handleAdd = () =>{
     if (currLegendKey === 100) return
@@ -21,14 +29,13 @@ function SlideButton({price,method,idx,currCost}) {
     if (currLegendKey === 0) return
     const prevKey = keys[currLegendIndex-1];
     method(prevKey/100*price,idx)
-    console.log("- click")
   }
 
   return (
     <div className='container'>
         <button onClick={handleSub} className='sub'>-</button>
-         <div className='progress-bar' style={{width:`${wid}%`,backgroundColor:`${color[wid]}`}}>
-            <span className='legend' style={wid===20 ? {color:"grey"}:{}}>{legend[currLegendKey]}</span>
+         <div className='progress-bar' style={{width:`${wid}%`, backgroundColor: barColor}}>
+            <span className='legend' style={wid===20 ? {color:'var(--theme-text-muted)'}:{}}>{legend[currLegendKey]}</span>
          </div>
          <button onClick={handleAdd} className="plus">+</button>
     </div>
