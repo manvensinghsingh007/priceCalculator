@@ -9,7 +9,7 @@ function SlideButton({price,method,idx,currCost}) {
   const keys = Object.keys(legend);
   const currLegendIndex = keys.indexOf(""+currLegendKey)
   const wid = currLegendKey===0?20:currLegendKey;
-  const color = {20:"rgba(0, 0, 0, 0.2)",40:"#91D4A8",65:"#E9BE74",100:"#F57F6C"}
+  const color = {20:"rgba(0, 0, 0, 0.2)",40:"#D291BC",65:"#957DAD",100:"#604185"}
 
   const handleAdd = () =>{
     if (currLegendKey === 100) return
